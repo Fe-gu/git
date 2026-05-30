@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>橡塑五金商品管理</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">库存台账</p>
+          <h1>橡塑五金商品管理</h1>
+        </div>
+        <button class="primary-action" id="newItemButton" type="button">新增商品</button>
+      </section>
+
+      <section class="metrics" aria-label="库存概览">
+        <div class="metric">
+          <span>商品种类</span>
+          <strong id="metricTypes">0</strong>
+        </div>
+        <div class="metric">
+          <span>库存总数</span>
+          <strong id="metricQuantity">0</strong>
+        </div>
+        <div class="metric">
+          <span>库存金额</span>
+          <strong id="metricValue">¥0.00</strong>
+        </div>
+        <div class="metric warning">
+          <span>低库存</span>
+          <strong id="metricLow">0</strong>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="editor-panel" aria-label="商品表单">
+          <form id="itemForm">
+            <input type="hidden" id="itemId" />
+
+            <label>
+              商品名称
+              <input id="name" name="name" required placeholder="如：橡胶垫圈 M8" />
+            </label>
+
+            <div class="form-grid">
+              <label>
+                类别
+                <select id="category" name="category">
+                  <option>橡塑制品</option>
+                  <option>五金配件</option>
+                  <option>密封件</option>
+                  <option>工具耗材</option>
+                  <option>其他</option>
+                </select>
+              </label>
+              <label>
+                规格型号
+                <input id="spec" name="spec" placeholder="型号 / 尺寸" />
+              </label>
+            </div>
+
+            <div class="form-grid">
+              <label>
+                数量
+                <input id="quantity" name="quantity" type="number" min="0" step="1" required />
+              </label>
+              <label>
+                单价
+                <input id="price" name="price" type="number" min="0" step="0.01" required />
+              </label>
+            </div>
+
+            <label>
+              存放位置
+              <input id="location" name="location" required placeholder="如：A区-2号架-第3层" />
+            </label>
+
+            <label>
+              商品图片
+              <input id="image" name="image" type="file" accept="image/*" />
+            </label>
+
+            <div class="image-preview" id="imagePreview">
+              <span>暂无图片</span>
+            </div>
+
+            <label>
+              备注
+              <textarea id="notes" name="notes" rows="4" placeholder="供应商、用途、补货说明等"></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button class="primary-action" type="submit">保存商品</button>
+              <button class="secondary-action" id="resetButton" type="button">清空</button>
+            </div>
+          </form>
+        </aside>
+
+        <section class="inventory-panel" aria-label="商品列表">
+          <div class="toolbar">
+            <input id="searchInput" type="search" placeholder="搜索名称、类别、规格或位置" />
+            <div class="segmented" role="group" aria-label="筛选">
+              <button class="active" data-filter="all" type="button">全部</button>
+              <button data-filter="low" type="button">低库存</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>图片</th>
+                  <th>商品</th>
+                  <th>数量</th>
+                  <th>单价</th>
+                  <th>位置</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="itemsTable"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="emptyState">
+            <strong>还没有商品记录</strong>
+            <span>先添加常用橡塑、五金配件，后续可直接搜索和盘点。</span>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

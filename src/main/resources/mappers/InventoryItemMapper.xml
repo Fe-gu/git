@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.inventory.mapper.InventoryItemMapper">
+  <resultMap id="InventoryItemMap" type="com.example.inventory.model.InventoryItem">
+    <id property="id" column="id" />
+    <result property="name" column="name" />
+    <result property="category" column="category" />
+    <result property="spec" column="spec" />
+    <result property="quantity" column="quantity" />
+    <result property="price" column="price" />
+    <result property="location" column="location" />
+    <result property="image" column="image" />
+    <result property="notes" column="notes" />
+    <result property="createdAt" column="created_at" />
+    <result property="updatedAt" column="updated_at" />
+  </resultMap>
+
+  <select id="findAll" resultMap="InventoryItemMap">
+    SELECT id, name, category, spec, quantity, price, location, image, notes, created_at, updated_at
+    FROM inventory_item
+    <where>
+      <if test="keyword != null and keyword != ''">
+        AND (
+          LOWER(name) LIKE CONCAT('%', LOWER(#{keyword}), '%')
+          OR LOWER(category) LIKE CONCAT('%', LOWER(#{keyword}), '%')
+          OR LOWER(COALESCE(spec, '')) LIKE CONCAT('%', LOWER(#{keyword}), '%')
+          OR LOWER(location) LIKE CONCAT('%', LOWER(#{keyword}), '%')
+          OR LOWER(COALESCE(notes, '')) LIKE CONCAT('%', LOWER(#{keyword}), '%')
+        )
+      </if>
+      <if test="lowStockOnly != null and lowStockOnly">
+        AND quantity &lt;= #{lowStockLimit}
+      </if>
+    </where>
+    ORDER BY updated_at DESC, id DESC
+  </select>
+
+  <select id="findById" resultMap="InventoryItemMap">
+    SELECT id, name, category, spec, quantity, price, location, image, notes, created_at, updated_at
+    FROM inventory_item
+    WHERE id = #{id}
+  </select>
+
+  <insert id="insert" parameterType="com.example.inventory.model.InventoryItem" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO inventory_item (name, category, spec, quantity, price, location, image, notes, created_at, updated_at)
+    VALUES (#{name}, #{category}, #{spec}, #{quantity}, #{price}, #{location}, #{image}, #{notes}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+  </insert>
+
+  <update id="update" parameterType="com.example.inventory.model.InventoryItem">
+    UPDATE inventory_item
+    SET name = #{name},
+        category = #{category},
+        spec = #{spec},
+        quantity = #{quantity},
+        price = #{price},
+        location = #{location},
+        image = #{image},
+        notes = #{notes},
+        updated_at = CURRENT_TIMESTAMP
+    WHERE id = #{id}
+  </update>
+
+  <delete id="deleteById">
+    DELETE FROM inventory_item
+    WHERE id = #{id}
+  </delete>
+</mapper>
